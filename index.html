@@ -234,4 +234,174 @@
     </button>
 
     <button class="pm-tab-btn" onclick="bukaFitur(event, 'warna')">
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+      <span>Warna Tampilan</span>
+    </button>
+  </div>
+  <!-- ===== KONTEN KANAN (DETAIL FITUR) ===== -->
+  <div class="pm-content">
+
+    <div id="kasir" class="pm-panel active">
+      <img class="pm-image" src="kasir.jpg" alt="Fitur Kasir & Dasbor PosyMart">
+      <h3 class="pm-title">Kasir & Dasbor Utama</h3>
+      <p class="pm-desc">Layar kasir yang cepat dan mudah digunakan untuk melayani transaksi harian sekaligus memantau ringkasan performa toko.</p>
+      <ul class="pm-list">
+        <li>Tampilan menu kasir rapi untuk proses checkout pelanggan lebih cepat</li>
+        <li>Ringkasan dasbor harian langsung terlihat dalam satu layar</li>
+        <li>Navigasi mudah ke semua menu operasional toko dari sidebar</li>
+      </ul>
+    </div>
+
+    <div id="penjualan" class="pm-panel">
+      <img class="pm-image" src="penjualan.jpg" alt="Fitur Penjualan PosyMart">
+      <h3 class="pm-title">Penjualan Real-Time</h3>
+      <p class="pm-desc">Pantau seluruh riwayat dan total transaksi toko secara akurat dengan filter tanggal fleksibel.</p>
+      <ul class="pm-list">
+        <li>Filter cepat per hari, minggu, bulan, tahun, hingga custom date</li>
+        <li>Menampilkan total nominal penjualan dan jumlah transaksi</li>
+        <li>Rincian per transaksi lengkap dengan nama kasir dan pelanggan</li>
+      </ul>
+    </div>
+
+    <div id="closing" class="pm-panel">
+      <img class="pm-image" src="closing.jpg" alt="Fitur Closing Kasir PosyMart">
+      <h3 class="pm-title">Closing Kasir & Anti-Fraud</h3>
+      <p class="pm-desc">Tutup shift lebih aman dan transparan tanpa khawatir selisih uang yang tidak tercatat.</p>
+      <ul class="pm-list">
+        <li>Sistem Anti-Fraud aktif: riwayat closing dikunci permanen</li>
+        <li>Pisahkan otomatis penjualan tunai (masuk laci) dan non-tunai (QRIS/Bank)</li>
+        <li>Pencatatan modal awal, diskon, retur, dan audit selisih kas per akun kasir</li>
+      </ul>
+    </div>
+
+    <div id="produk" class="pm-panel">
+      <img class="pm-image" src="produk.jpg" alt="Fitur Produk PosyMart">
+      <h3 class="pm-title">Manajemen Produk</h3>
+      <p class="pm-desc">Kelola katalog barang jualan dengan rapi, cepat, dan mendukung pemindaian barcode.</p>
+      <ul class="pm-list">
+        <li>Upload foto produk rasio 1:1 dan kategori agar kasir mudah mencari</li>
+        <li>Mendukung scan barcode / SKU kemasan</li>
+        <li>Tersedia pengaturan varian, stok, dan harga eceran utama</li>
+      </ul>
+    </div>
+
+    <div id="gudang" class="pm-panel">
+      <img class="pm-image" src="gudang.jpg" alt="Fitur Gudang PosyMart">
+      <h3 class="pm-title">Manajemen Gudang & Stok</h3>
+      <p class="pm-desc">Lacak setiap barang masuk dan keluar secara otomatis sehingga stok toko selalu terkendali.</p>
+      <ul class="pm-list">
+        <li>Tab terpisah untuk Daftar Produk Gudang, Stok Masuk, dan Stok Keluar</li>
+        <li>Riwayat barang lengkap yang terhubung langsung dengan nomor penjualan</li>
+        <li>Filter cepat dan kolom pencarian nama produk atau catatan</li>
+      </ul>
+    </div>
+
+    <div id="supplier" class="pm-panel">
+      <img class="pm-image" src="supplier.jpg" alt="Fitur Supplier PosyMart">
+      <h3 class="pm-title">Data Supplier & Pembelian</h3>
+      <p class="pm-desc">Simpan kontak pemasok dan riwayat belanja stok dalam satu tempat agar mudah di-repeat order.</p>
+      <ul class="pm-list">
+        <li>Catat nama supplier, nomor WhatsApp, kategori barang, dan alamat</li>
+        <li>Simpan nomor rekening supplier agar proses pembayaran lebih praktis</li>
+        <li>Dilengkapi catatan dan data riwayat pembelian dari supplier</li>
+      </ul>
+    </div>
+
+    <div id="pelanggan" class="pm-panel">
+      <img class="pm-image" src="pelanggan.jpg" alt="Fitur Pelanggan PosyMart">
+      <h3 class="pm-title">Pelanggan & Loyalty Poin</h3>
+      <p class="pm-desc">Ubah pembeli biasa menjadi pelanggan setia dengan sistem member dan penukaran poin.</p>
+      <ul class="pm-list">
+        <li>Pendaftaran member cepat hanya dengan nama dan nomor WhatsApp</li>
+        <li>Sistem tier otomatis: Bronze, Silver, dan Gold berdasarkan total belanja</li>
+        <li>Lacak jumlah kunjungan, total belanja, dan sisa poin member</li>
+      </ul>
+    </div>
+
+    <div id="pesanan" class="pm-panel">
+      <img class="pm-image" src="pesanan.jpg" alt="Fitur Pesanan PosyMart">
+      <h3 class="pm-title">Daftar Pesanan & Retur</h3>
+      <p class="pm-desc">Cek status setiap pesanan yang selesai beserta metode pembayarannya dalam hitungan detik.</p>
+      <ul class="pm-list">
+        <li>Mendukung berbagai metode bayar: Tunai, QRIS, DANA, LinkAja, hingga Kartu Kredit</li>
+        <li>Akses cepat cetak atau lihat ulang nota transaksi</li>
+        <li>Tombol Retur langsung di setiap pesanan jika ada pengembalian barang</li>
+      </ul>
+    </div>
+
+    <div id="laporan" class="pm-panel">
+      <img class="pm-image" src="laporan.jpg" alt="Fitur Laporan PosyMart">
+      <h3 class="pm-title">Laporan & Insight Otomatis</h3>
+      <p class="pm-desc">Ambil keputusan bisnis lebih tepat dengan grafik omzet dan analisa otomatis dari sistem.</p>
+      <ul class="pm-list">
+        <li>Grafik omzet interaktif: Bulan Lalu, Bulan Ini, 30 Hari Terakhir, dan Custom Date</li>
+        <li>Insight otomatis perbandingan kenaikan/penurunan omzet</li>
+        <li>Info hari paling ramai, jam puncak, produk terlaris, dan produk kurang laku</li>
+      </ul>
+    </div>
+
+    <div id="diskon" class="pm-panel">
+      <img class="pm-image" src="diskon.jpg" alt="Fitur Diskon PosyMart">
+      <h3 class="pm-title">Promo & Diskon</h3>
+      <p class="pm-desc">Buat promo menarik untuk meningkatkan penjualan dan menghabiskan stok barang yang kurang laku.</p>
+      <ul class="pm-list">
+        <li>Tambah promo baru dengan nama dan persentase diskon (%) secara fleksibel</li>
+        <li>Kelola promo aktif seperti Promo Member dan Diskon Akhir Pekan</li>
+        <li>Bisa hapus atau perbarui diskon kapan saja dengan sekali klik</li>
+      </ul>
+    </div>
+
+    <div id="pengguna" class="pm-panel">
+      <img class="pm-image" src="pengguna.jpg" alt="Fitur Pengguna PosyMart">
+      <h3 class="pm-title">Manajemen Pengguna & Hak Akses</h3>
+      <p class="pm-desc">Tambahkan akun karyawan kasir dengan aman dan atur batasan izin akses sesuai peran masing-masing.</p>
+      <ul class="pm-list">
+        <li>Tambah akun baru lengkap dengan nama, password, dan peran (Admin / Kasir)</li>
+        <li>Pemisahan akses penuh untuk Admin dan izin terbatas khusus untuk Kasir</li>
+        <li>Tersedia tombol Atur Password, Hak Akses, dan Hapus akun kapan saja</li>
+      </ul>
+    </div>
+
+    <div id="pengaturan" class="pm-panel">
+      <img class="pm-image" src="pengaturan.jpg" alt="Fitur Pengaturan Toko PosyMart">
+      <h3 class="pm-title">Identitas Toko & Backup Cloud</h3>
+      <p class="pm-desc">Atur informasi profil toko yang tampil di struk belanja sekaligus hubungkan penyimpanan otomatis ke Google Sheets.</p>
+      <ul class="pm-list">
+        <li>Upload logo toko yang otomatis tampil di bagian atas nota saat cetak struk</li>
+        <li>Atur nama toko, deskripsi, alamat, nomor WhatsApp, dan pajak penjualan (%)</li>
+        <li>Integrasi URL Webhook Google Spreadsheet untuk backup data otomatis</li>
+      </ul>
+    </div>
+
+    <div id="warna" class="pm-panel">
+      <img class="pm-image" src="warna.jpg" alt="Fitur Ubah Warna Tampilan PosyMart">
+      <h3 class="pm-title">Kustomisasi Warna Tampilan</h3>
+      <p class="pm-desc">Sesuaikan tampilan warna aplikasi agar selaras dengan identitas merek (branding) toko kamu.</p>
+      <ul class="pm-list">
+        <li>Atur warna Sidebar & Border Header secara terpisah sesuai selera</li>
+        <li>Atur warna Background Area Kerja agar nyaman dilihat di layar kasir</li>
+        <li>Dilengkapi tombol Simpan Pengaturan dan Reset Warna ke tampilan awal</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+  <script>
+  function bukaFitur(evt, namaFitur) {
+    var panels = document.getElementsByClassName("pm-panel");
+    for (var i = 0; i < panels.length; i++) {
+      panels[i].classList.remove("active");
+    }
+
+    var buttons = document.getElementsByClassName("pm-tab-btn");
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].classList.remove("active");
+    }
+
+    document.getElementById(namaFitur).classList.add("active");
+    evt.currentTarget.classList.add("active");
+  }
+</script>
+
+</body>
+</html>
