@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fitur PosyMart</title>
+  <style>
+    .pm-wrapper {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px;
+      display: flex;
+      gap: 30px;
+      align-items: flex-start;
+      box-sizing: border-box;
+      color: #1f2937;
+    }
+    .pm-wrapper * {
+      box-sizing: border-box;
+    }
+
+    /* Kolom Kiri: Daftar Tombol Fitur */
+    .pm-menu {
+      width: 280px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .pm-tab-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 13px 16px;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      background-color: #f9fafb;
+      color: #1f2937;
+      font-size: 14.5px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .pm-tab-btn svg {
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+      stroke: #4b5563;
+      transition: stroke 0.2s ease;
+    }
+    .pm-tab-btn:hover {
+      background-color: #f0fdfa;
+      border-color: #99f6e4;
+      color: #0f766e;
+    }
+    .pm-tab-btn:hover svg {
+      stroke: #0d9488;
+    }
+    .pm-tab-btn.active {
+      background: linear-gradient(90deg, #0d9488 0%, #059669 100%);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
+    }
+    .pm-tab-btn.active svg {
+      stroke: #ffffff;
+    }
+
+    /* Kolom Kanan: Isi Detail Fitur */
+    .pm-content {
+      flex: 1;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+    .pm-panel {
+      display: none;
+      animation: pmFadeIn 0.3s ease;
+    }
+    .pm-panel.active {
+      display: block;
+    }
+    @keyframes pmFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .pm-image {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid #e5e7eb;
+      margin-bottom: 22px;
+      display: block;
+      object-fit: cover;
+    }
+    .pm-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: #0d9488;
+      margin: 0 0 10px 0;
+    }
+    .pm-desc {
+      font-size: 15px;
+      line-height: 1.6;
+      color: #4b5563;
+      margin: 0 0 18px 0;
+    }
+    .pm-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pm-list li {
+      position: relative;
+      padding-left: 28px;
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: #374151;
+    }
+    .pm-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 20px;
+      height: 20px;
+      background-color: #ccfbf1;
+      color: #0d9488;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    /* Tampilan HP (Responsif) */
+    @media (max-width: 768px) {
+      .pm-wrapper {
+        flex-direction: column;
+        padding: 12px;
+        gap: 16px;
+      }
+      .pm-menu {
+        width: 100%;
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 6px;
+        -webkit-overflow-scrolling: touch;
+      }
+      .pm-tab-btn {
+        width: auto;
+        white-space: nowrap;
+        padding: 10px 16px;
+        font-size: 14px;
+      }
+      .pm-content {
+        width: 100%;
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="pm-wrapper">
+  <!-- ===== MENU KIRI (13 TOMBOL DENGAN IKON SVG MODERN) ===== -->
+  <div class="pm-menu">
+    <button class="pm-tab-btn active" onclick="bukaFitur(event, 'kasir')">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+      <span>Kasir & Dasbor</span>
+    </button>
+
+    <button class="pm-tab-btn" onclick="bukaFitur(event, 'penjualan')">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      <span>Penjualan</span>
+    </button>
+
+    <button class="pm-tab-btn" onclick="bukaFitur(event, 'closing')">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      <span>Closing Kasir</span>
+    </button>
+
+    <button class="pm-tab-btn" onclick="bukaFitur(event, 'produk')">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+      <span>Produk</span>
+    </button>
+
+    <button class="pm-tab-btn" onclick="bukaFitur(event, 'gudang')">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z"/><path d="M6 18h12"/><path d="M6 14h12"/><rect x="6" y="10" width="12" height="12"/></svg>
+      <span>Gudang</span>
+    </button>
+
+    <button class="pm-tab-btn" onclick="bukaFitur(event, 'supplier')">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+      <span>Supplier</span>
+    </button>
+
+    <button class="pm-tab-btn" onclick="bukaFitur(event, 'pelanggan')">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span>Pelanggan</span>
+    </button>
+
+    <button class="pm-tab-btn" onclick="bukaFitur(event, 'pesanan')">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="12" y2="15"/></svg>
+      <span>Pesanan</span>
+    </button>
+
+    <button class="pm-tab-btn" onclick="bukaFitur(event, 'laporan')">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      <span>Laporan</span>
+    </button>
+
+    <button class="pm-tab-btn" onclick="bukaFitur(event, 'diskon')">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+      <span>Diskon</span>
+    </button>
+
+    <button class="pm-tab-btn" onclick="bukaFitur(event, 'pengguna')">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>Pengguna</span>
+    </button>
+
+    <button class="pm-tab-btn" onclick="bukaFitur(event, 'pengaturan')">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span>Pengaturan</span>
+    </button>
+
+    <button class="pm-tab-btn" onclick="bukaFitur(event, 'warna')">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round
